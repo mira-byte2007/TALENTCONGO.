@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>TalentCongo — CV & Emploi</title>
+<meta name="description" content="Créez un CV professionnel en 60 secondes et postulez aux meilleures offres d'emploi à Brazzaville et Pointe-Noire. Paiement MTN MoMo & Airtel Money."/>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💼</text></svg>"/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+  :root {
+    --green: #00C48C;
+    --green-dark: #009e72;
+    --night: #0D0D0D;
+    --surface: #141414;
+    --card: #1C1C1C;
+    --border: #2A2A2A;
+    --text: #F0F0F0;
+    --muted: #888;
+    --gold: #F5A623;
+    --airtel: #E4002B;
+    --mtn: #FFCC00;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Inter',sans-serif;background:var(--night);color:var(--text);min-height:100vh;}
+
+  /* NAV */
+  nav{display:flex;align-items:center;justify-content:space-between;padding:18px 40px;border-bottom:1px solid var(--border);position:sticky;top:0;background:rgba(13,13,13,0.95);backdrop-filter:blur(10px);z-index:100;}
+  .logo{font-family:'Syne',sans-serif;font-weight:800;font-size:22px;color:var(--green);}
+  .logo span{color:var(--text);}
+  .nav-links{display:flex;gap:28px;list-style:none;}
+  .nav-links a{color:var(--muted);text-decoration:none;font-size:14px;transition:color .2s;}
+  .nav-links a:hover{color:var(--text);}
+  .nav-btns{display:flex;gap:12px;}
+  .btn{padding:10px 20px;border-radius:8px;font-size:14px;font-weight:500;cursor:pointer;border:none;transition:all .2s;}
+  .btn-ghost{background:transparent;border:1px solid var(--border);color:var(--text);}
+  .btn-ghost:hover{border-color:var(--green);color:var(--green);}
+  .btn-primary{background:var(--green);color:#000;font-weight:600;}
+  .btn-primary:hover{background:var(--green-dark);}
+
+  /* HERO */
+  .hero{padding:100px 40px 80px;text-align:center;max-width:800px;margin:0 auto;}
+  .hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(0,196,140,0.1);border:1px solid rgba(0,196,140,0.3);border-radius:20px;padding:6px 16px;font-size:13px;color:var(--green);margin-bottom:28px;}
+  .hero h1{font-family:'Syne',sans-serif;font-size:clamp(36px,6vw,64px);font-weight:800;line-height:1.1;margin-bottom:20px;}
+  .hero h1 em{font-style:normal;color:var(--green);}
+  .hero p{font-size:18px;color:var(--muted);line-height:1.7;margin-bottom:40px;max-width:560px;margin-left:auto;margin-right:auto;}
+  .hero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+  .btn-lg{padding:14px 32px;font-size:16px;border-radius:10px;}
+  .stats{display:flex;gap:40px;justify-content:center;margin-top:60px;flex-wrap:wrap;}
+  .stat{text-align:center;}
+  .stat-n{font-family:'Syne',sans-serif;font-size:32px;font-weight:800;color:var(--green);}
+  .stat-l{font-size:13px;color:var(--muted);margin-top:4px;}
+
+  /* PRICING */
+  .section{padding:80px 40px;max-width:1100px;margin:0 auto;}
+  .section-title{font-family:'Syne',sans-serif;font-size:36px;font-weight:800;text-align:center;margin-bottom:12px;}
+  .section-sub{text-align:center;color:var(--muted);margin-bottom:50px;font-size:16px;}
+  .plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;}
+  .plan{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:32px;position:relative;transition:border-color .2s;}
+  .plan:hover{border-color:var(--green);}
+  .plan.popular{border-color:var(--green);}
+  .plan-badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--green);color:#000;font-size:11px;font-weight:700;padding:4px 14px;border-radius:20px;white-space:nowrap;}
+  .plan-name{font-family:'Syne',sans-serif;font-size:20px;font-weight:700;margin-bottom:8px;}
+  .plan-price{font-size:36px;font-weight:800;color:var(--green);margin-bottom:4px;}
+  .plan-price span{font-size:14px;color:var(--muted);font-weight:400;}
+  .plan-desc{font-size:13px;color:var(--muted);margin-bottom:24px;}
+  .plan-features{list-style:none;margin-bottom:28px;}
+  .plan-features li{font-size:14px;padding:8px 0;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;}
+  .plan-features li:last-child{border:none;}
+  .check{color:var(--green);font-size:16px;}
+  .cross{color:#555;font-size:16px;}
+
+  /* JOBS */
+  .jobs-grid{display:grid;gap:16px;}
+  .job-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:24px;display:flex;justify-content:space-between;align-items:center;gap:16px;transition:border-color .2s;cursor:pointer;}
+  .job-card:hover{border-color:var(--green);}
+  .job-info h3{font-family:'Syne',sans-serif;font-size:17px;font-weight:700;margin-bottom:6px;}
+  .job-meta{display:flex;gap:12px;flex-wrap:wrap;}
+  .tag{font-size:12px;padding:4px 10px;border-radius:20px;background:rgba(0,196,140,0.1);color:var(--green);}
+  .tag.gold{background:rgba(245,166,35,0.1);color:var(--gold);}
+  .tag.red{background:rgba(228,0,43,0.1);color:var(--airtel);}
+  .job-salary{font-family:'Syne',sans-serif;font-size:18px;font-weight:700;color:var(--green);text-align:right;white-space:nowrap;}
+  .job-premium{position:relative;}
+  .job-premium::after{content:'👑 PRO';position:absolute;top:12px;right:12px;font-size:10px;background:var(--gold);color:#000;padding:3px 8px;border-radius:10px;font-weight:700;}
+
+  /* CV BUILDER */
+  .cv-builder{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:40px;margin-top:20px;}
+  .cv-form{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+  .form-group{display:flex;flex-direction:column;gap:8px;}
+  .form-group.full{grid-column:1/-1;}
+  label{font-size:13px;color:var(--muted);font-weight:500;}
+  input,textarea,select{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:12px 16px;color:var(--text);font-size:14px;font-family:'Inter',sans-serif;transition:border-color .2s;width:100%;}
+  input:focus,textarea:focus,select:focus{outline:none;border-color:var(--green);}
+  textarea{resize:vertical;min-height:100px;}
+  .cv-actions{display:flex;gap:14px;margin-top:24px;flex-wrap:wrap;}
+  .btn-ai{background:linear-gradient(135deg,#7B61FF,#00C48C);color:#fff;font-weight:600;}
+  .btn-ai:hover{opacity:0.9;}
+
+  /* CANVAS CV */
+  .cv-preview{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px;margin-top:24px;text-align:center;}
+  canvas{border-radius:8px;max-width:100%;box-shadow:0 8px 32px rgba(0,0,0,0.4);}
+
+  /* MODAL */
+  .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.8);z-index:1000;align-items:center;justify-content:center;padding:20px;}
+  .modal.open{display:flex;}
+  .modal-box{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:40px;max-width:460px;width:100%;}
+  .modal-title{font-family:'Syne',sans-serif;font-size:24px;font-weight:800;margin-bottom:8px;}
+  .modal-sub{color:var(--muted);font-size:14px;margin-bottom:28px;}
+  .modal-close{float:right;background:none;border:none;color:var(--muted);font-size:22px;cursor:pointer;margin-top:-8px;}
+  .payment-methods{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:24px;}
+  .pay-method{border:2px solid var(--border);border-radius:10px;padding:16px;text-align:center;cursor:pointer;transition:all .2s;}
+  .pay-method:hover,.pay-method.selected{border-color:var(--green);}
+  .pay-method .icon{font-size:28px;margin-bottom:8px;}
+  .pay-method .name{font-size:13px;font-weight:600;}
+  .pay-method .num{font-size:11px;color:var(--muted);}
+  .pay-step{background:var(--surface);border-radius:10px;padding:16px;margin-bottom:16px;font-size:14px;line-height:1.7;}
+  .pay-step strong{color:var(--green);}
+
+  /* AI LOADING */
+  .ai-loading{display:none;text-align:center;padding:30px;}
+  .ai-loading.show{display:block;}
+  .spinner{width:40px;height:40px;border:3px solid var(--border);border-top-color:var(--green);border-radius:50%;animation:spin 0.8s linear infinite;margin:0 auto 16px;}
+  @keyframes spin{to{transform:rotate(360deg);}}
+
+  /* TOAST */
+  .toast{position:fixed;bottom:30px;right:30px;background:var(--green);color:#000;padding:14px 24px;border-radius:10px;font-weight:600;font-size:14px;z-index:9999;transform:translateY(100px);transition:transform .3s;}
+  .toast.show{transform:translateY(0);}
+
+  /* AUTH TABS */
+  .auth-tabs{display:flex;gap:0;margin-bottom:24px;border-radius:10px;overflow:hidden;border:1px solid var(--border);}
+  .auth-tab{flex:1;padding:12px;background:transparent;border:none;color:var(--muted);cursor:pointer;font-size:14px;font-weight:500;transition:all .2s;}
+  .auth-tab.active{background:var(--green);color:#000;font-weight:600;}
+
+  /* FOOTER */
+  footer{border-top:1px solid var(--border);padding:40px;text-align:center;color:var(--muted);font-size:14px;}
+
+  /* PLAN BADGE + COMPTE */
+  .plan-pill{font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;background:rgba(0,196,140,0.15);color:var(--green);margin-left:8px;}
+  .plan-pill.gold{background:rgba(245,166,35,0.15);color:var(--gold);}
+  .applications-counter{font-size:12px;color:var(--muted);margin-top:6px;}
+  .applications-counter b{color:var(--text);}
+  .applied-list{list-style:none;margin-top:10px;font-size:13px;}
+  .applied-list li{padding:6px 0;border-bottom:1px solid var(--border);color:var(--muted);}
+  .empty-state{text-align:center;padding:40px 20px;color:var(--muted);font-size:14px;}
+
+  /* SEARCH / FILTRES OFFRES */
+  .jobs-filters{display:flex;gap:12px;margin-bottom:24px;flex-wrap:wrap;}
+  .jobs-filters input,.jobs-filters select{width:auto;flex:1;min-width:160px;}
+
+  /* MENU MOBILE */
+  .burger{display:none;background:none;border:none;color:var(--text);font-size:24px;cursor:pointer;}
+  .nav-links.mobile-open{display:flex;}
+
+  /* RESPONSIVE */
+  @media(max-width:768px){
+    nav{padding:16px 20px;flex-wrap:wrap;}
+    .nav-links{display:none;width:100%;flex-direction:column;gap:0;order:3;margin-top:16px;}
+    .nav-links.mobile-open{display:flex;}
+    .nav-links a{padding:12px 0;border-bottom:1px solid var(--border);width:100%;}
+    .burger{display:block;}
+    .hero{padding:60px 20px 50px;}
+    .section{padding:50px 20px;}
+    .cv-form{grid-template-columns:1fr;}
+    .payment-methods{grid-template-columns:1fr 1fr;}
+    .jobs-filters{flex-direction:column;}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Talent<span>Congo</span></div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#emplois">Offres d'emploi</a></li>
+    <li><a href="#cv">Créer mon CV</a></li>
+    <li><a href="#tarifs">Tarifs</a></li>
+  </ul>
+  <div class="nav-btns" id="navBtns">
+    <button class="btn btn-ghost" onclick="openModal('auth')" id="btnLogin">Connexion</button>
+    <button class="btn btn-primary" onclick="openModal('auth')" id="btnStart">Commencer</button>
+  </div>
+  <button class="burger" onclick="toggleMobileMenu()" aria-label="Menu">☰</button>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">✨ IA Congobrain intégrée · Paiement MTN & Airtel</div>
+  <h1>Ton <em>CV professionnel</em><br/>en 60 secondes</h1>
+  <p>La plateforme emploi #1 au Congo-Brazzaville. Crée ton CV avec l'IA, postule aux meilleures offres, trouve ton job.</p>
+  <div class="hero-btns">
+    <button class="btn btn-primary btn-lg" onclick="scrollTo('#cv')">Créer mon CV gratuitement</button>
+    <button class="btn btn-ghost btn-lg" onclick="scrollTo('#emplois')">Voir les offres</button>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="stat-n">2 400+</div><div class="stat-l">Candidats inscrits</div></div>
+    <div class="stat"><div class="stat-n">180+</div><div class="stat-l">Offres actives</div></div>
+    <div class="stat"><div class="stat-n">95+</div><div class="stat-l">Entreprises partenaires</div></div>
+  </div>
+</div>
+
+<!-- TARIFS -->
+<div class="section" id="tarifs">
+  <div class="section-title">Choisissez votre plan</div>
+  <div class="section-sub">Commencez gratuitement, upgradez quand vous êtes prêt</div>
+  <div class="plans">
+
+    <!-- GRATUIT -->
+    <div class="plan">
+      <div class="plan-name">🆓 Gratuit</div>
+      <div class="plan-price">0 <span>FCFA/mois</span></div>
+      <div class="plan-desc">Pour découvrir la plateforme</div>
+      <ul class="plan-features">
+        <li><span class="check">✓</span> CV basique (avec filigrane)</li>
+        <li><span class="check">✓</span> 3 candidatures/mois</li>
+        <li><span class="cross">✗</span> Congobrain rédige votre CV</li>
+        <li><span class="cross">✗</span> PDF propre sans filigrane</li>
+        <li><span class="cross">✗</span> Offres premium</li>
+      </ul>
+      <button class="btn btn-ghost" style="width:100%" onclick="openModal('auth')">Commencer gratuitement</button>
+    </div>
+
+    <!-- PRO -->
+    <div class="plan popular">
+      <div class="plan-badge">⭐ POPULAIRE</div>
+      <div class="plan-name">Pro</div>
+      <div class="plan-price">5 000 <span>FCFA/mois</span></div>
+      <div class="plan-desc">Pour les chercheurs d'emploi sérieux</div>
+      <ul class="plan-features">
+        <li><span class="check">✓</span> CV premium (tous styles)</li>
+        <li><span class="check">✓</span> <strong>Congobrain rédige votre CV</strong></li>
+        <li><span class="check">✓</span> PDF sans filigrane</li>
+        <li><span class="check">✓</span> 20 candidatures/mois</li>
+        <li><span class="check">✓</span> Profil visible recruteurs</li>
+      </ul>
+      <button class="btn btn-primary" style="width:100%" onclick="openModal('pay-pro')">Passer au Pro</button>
+    </div>
+
+    <!-- PREMIUM -->
+    <div class="plan">
+      <div class="plan-name">👑 Premium</div>
+      <div class="plan-price">15 000 <span>FCFA/mois</span></div>
+      <div class="plan-desc">Pour être vu en premier</div>
+      <ul class="plan-features">
+        <li><span class="check">✓</span> Tout du plan Pro</li>
+        <li><span class="check">✓</span> Candidatures illimitées</li>
+        <li><span class="check">✓</span> Profil mis en avant</li>
+        <li><span class="check">✓</span> Offres exclusives Premium</li>
+        <li><span class="check">✓</span> Support prioritaire WhatsApp</li>
+      </ul>
+      <button class="btn btn-primary" style="width:100%;background:var(--gold);color:#000" onclick="openModal('pay-premium')">Passer au Premium</button>
+    </div>
+
+  </div>
+
+  <!-- ENTREPRISES -->
+  <div style="margin-top:50px;">
+    <div class="section-title" style="font-size:28px;">Pour les Entreprises</div>
+    <div class="section-sub">Recrutez les meilleurs talents congolais</div>
+    <div class="plans">
+      <div class="plan">
+        <div class="plan-name">🏢 Starter</div>
+        <div class="plan-price">10 000 <span>FCFA</span></div>
+        <div class="plan-desc">1 offre d'emploi / 30 jours</div>
+        <ul class="plan-features">
+          <li><span class="check">✓</span> 1 offre publiée</li>
+          <li><span class="check">✓</span> Candidatures illimitées</li>
+          <li><span class="cross">✗</span> Offre mise en avant</li>
+        </ul>
+        <button class="btn btn-ghost" style="width:100%" onclick="openModal('pay-starter')">Poster une offre</button>
+      </div>
+      <div class="plan popular">
+        <div class="plan-badge">💼 RECOMMANDÉ</div>
+        <div class="plan-name">Business</div>
+        <div class="plan-price">35 000 <span>FCFA/mois</span></div>
+        <div class="plan-desc">5 offres simultanées</div>
+        <ul class="plan-features">
+          <li><span class="check">✓</span> 5 offres publiées</li>
+          <li><span class="check">✓</span> Offres mises en avant</li>
+          <li><span class="check">✓</span> Accès base candidats</li>
+        </ul>
+        <button class="btn btn-primary" style="width:100%" onclick="openModal('pay-business')">Choisir Business</button>
+      </div>
+      <div class="plan">
+        <div class="plan-name">🚀 Illimité</div>
+        <div class="plan-price">80 000 <span>FCFA/mois</span></div>
+        <div class="plan-desc">Recrutement sans limites</div>
+        <ul class="plan-features">
+          <li><span class="check">✓</span> Offres illimitées</li>
+          <li><span class="check">✓</span> Candidats mis en avant</li>
+          <li><span class="check">✓</span> Account manager dédié</li>
+        </ul>
+        <button class="btn btn-primary" style="width:100%;background:var(--gold);color:#000" onclick="openModal('pay-unlimited')">Contactez-nous</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- OFFRES D'EMPLOI -->
+<div class="section" id="emplois">
+  <div class="section-title">Offres d'emploi à Brazzaville</div>
+  <div class="section-sub">Opportunités vérifiées · Mises à jour quotidiennement</div>
+  <div class="jobs-filters">
+    <input type="text" id="jobSearch" placeholder="🔎 Rechercher un poste ou une entreprise..." oninput="renderJobs()"/>
+    <select id="jobCityFilter" onchange="renderJobs()">
+      <option value="">Toutes les villes</option>
+      <option value="Brazzaville">Brazzaville</option>
+      <option value="Pointe-Noire">Pointe-Noire</option>
+    </select>
+    <select id="jobTagFilter" onchange="renderJobs()">
+      <option value="">Tous les secteurs</option>
+      <option value="Tech">Tech</option>
+      <option value="Marketing">Marketing</option>
+      <option value="Finance">Finance</option>
+      <option value="Admin">Admin</option>
+    </select>
+  </div>
+  <div class="applications-counter" id="applicationsCounter"></div>
+  <div class="jobs-grid" id="jobsList"></div>
+</div>
+
+<!-- CV BUILDER -->
+<div class="section" id="cv">
+  <div class="section-title">Créer votre CV avec l'IA</div>
+  <div class="section-sub">Remplissez le formulaire, Congobrain rédige, Canvas génère votre CV</div>
+  <div class="cv-builder">
+    <div class="cv-form">
+      <div class="form-group">
+        <label>Prénom & Nom</label>
+        <input type="text" id="cvName" placeholder="Ex: Jean-Pierre Moukala"/>
+      </div>
+      <div class="form-group">
+        <label>Poste souhaité</label>
+        <input type="text" id="cvPost" placeholder="Ex: Développeur Web Junior"/>
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="cvEmail" placeholder="jean@email.com"/>
+      </div>
+      <div class="form-group">
+        <label>Téléphone</label>
+        <input type="tel" id="cvPhone" placeholder="+242 06 XXX XXXX"/>
+      </div>
+      <div class="form-group full">
+        <label>Expériences professionnelles</label>
+        <textarea id="cvExp" placeholder="Ex: 2022-2024 — Stagiaire développeur chez OrangeCongo. Développement d'applications web..."></textarea>
+      </div>
+      <div class="form-group full">
+        <label>Formation / Diplômes</label>
+        <textarea id="cvEdu" placeholder="Ex: 2021 — Licence Informatique, Université Marien Ngouabi..."></textarea>
+      </div>
+      <div class="form-group full">
+        <label>Compétences</label>
+        <input type="text" id="cvSkills" placeholder="Ex: JavaScript, React, Python, Excel, Gestion de projet..."/>
+      </div>
+      <div class="form-group">
+        <label>Ville</label>
+        <input type="text" id="cvCity" value="Brazzaville, Congo"/>
+      </div>
+      <div class="form-group">
+        <label>Style du CV</label>
+        <select id="cvStyle">
+          <option value="moderne">Moderne (vert & sombre)</option>
+          <option value="classique">Classique (blanc épuré)</option>
+          <option value="pro">Professionnel (bleu sobre)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="cv-actions">
+      <button class="btn btn-ai btn-lg" onclick="generateWithAI()">✨ Générer avec Congobrain</button>
+      <button class="btn btn-ghost btn-lg" onclick="drawCV()">🎨 Aperçu CV</button>
+      <button class="btn btn-primary btn-lg" onclick="downloadPDF()">⬇️ Télécharger PDF</button>
+    </div>
+
+    <div class="ai-loading" id="aiLoading">
+      <div class="spinner"></div>
+      <p style="color:var(--muted)">Congobrain rédige votre CV professionnel...</p>
+    </div>
+
+    <div class="cv-preview" id="cvPreview" style="display:none">
+      <canvas id="cvCanvas" width="794" height="1123"></canvas>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="logo" style="margin-bottom:12px">Talent<span style="color:var(--text)">Congo</span></div>
+  <p>La plateforme emploi #1 au Congo-Brazzaville</p>
+  <p style="margin-top:8px">📞 +242 06 XXX XXXX · 📧 contact@talentcongo.cg</p>
+  <p style="margin-top:16px;font-size:12px">© 2025 TalentCongo · Brazzaville, République du Congo</p>
+</footer>
+
+<!-- MODAL MON COMPTE -->
+<div class="modal" id="modal-account">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('account')">×</button>
+    <div class="modal-title">Mon compte</div>
+    <div class="modal-sub" id="accountPlanLine">Plan Gratuit</div>
+    <div class="pay-step">
+      <strong>Candidatures ce mois-ci :</strong> <span id="accountAppCount">0</span>/<span id="accountAppLimit">3</span>
+    </div>
+    <div style="font-size:14px;font-weight:600;margin-bottom:4px;">Offres postulées</div>
+    <ul class="applied-list" id="appliedList"></ul>
+    <button class="btn btn-ghost" style="width:100%;margin-top:16px" onclick="handleLogout()">Se déconnecter</button>
+  </div>
+</div>
+
+<!-- MODAL AUTH -->
+<div class="modal" id="modal-auth">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('auth')">×</button>
+    <div class="modal-title">Bienvenue</div>
+    <div class="modal-sub">Connectez-vous ou créez votre compte</div>
+    <div class="auth-tabs">
+      <button class="auth-tab active" onclick="switchTab('login')">Connexion</button>
+      <button class="auth-tab" onclick="switchTab('register')">Inscription</button>
+    </div>
+    <div id="login-form">
+      <div class="form-group" style="margin-bottom:16px">
+        <label>Email</label>
+        <input type="email" id="loginEmail" placeholder="votre@email.com"/>
+      </div>
+      <div class="form-group" style="margin-bottom:24px">
+        <label>Mot de passe</label>
+        <input type="password" id="loginPassword" placeholder="••••••••"/>
+      </div>
+      <button class="btn btn-primary" style="width:100%" onclick="handleLogin()">Se connecter</button>
+      <p style="text-align:center;margin-top:14px;font-size:13px;"><a href="#" style="color:var(--green);text-decoration:none" onclick="showToast('Un lien de réinitialisation a été envoyé si le compte existe');return false;">Mot de passe oublié ?</a></p>
+    </div>
+    <div id="register-form" style="display:none">
+      <div class="form-group" style="margin-bottom:16px">
+        <label>Nom complet</label>
+        <input type="text" id="regName" placeholder="Jean-Pierre Moukala"/>
+      </div>
+      <div class="form-group" style="margin-bottom:16px">
+        <label>Email</label>
+        <input type="email" id="regEmail" placeholder="votre@email.com"/>
+      </div>
+      <div class="form-group" style="margin-bottom:16px">
+        <label>Mot de passe</label>
+        <input type="password" id="regPassword" placeholder="••••••••"/>
+      </div>
+      <div class="form-group" style="margin-bottom:24px">
+        <label>Type de compte</label>
+        <select id="regType"><option value="candidat">Chercheur d'emploi</option><option value="entreprise">Entreprise / Recruteur</option></select>
+      </div>
+      <button class="btn btn-primary" style="width:100%" onclick="handleRegister()">Créer mon compte</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL PAIEMENT GÉNÉRIQUE -->
+<div class="modal" id="modal-pay-pro">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('pay-pro')">×</button>
+    <div class="modal-title">Plan Pro — 5 000 FCFA</div>
+    <div class="modal-sub">Choisissez votre moyen de paiement</div>
+    <div class="payment-methods">
+      <div class="pay-method selected" onclick="selectPay(this,'mtn')">
+        <div class="icon">📱</div>
+        <div class="name">MTN MoMo</div>
+        <div class="num">+242 06 ...</div>
+      </div>
+      <div class="pay-method" onclick="selectPay(this,'airtel')">
+        <div class="icon">📲</div>
+        <div class="name">Airtel Money</div>
+        <div class="num">+242 05 ...</div>
+      </div>
+    </div>
+    <div class="pay-step" id="pay-instructions">
+      <strong>Étapes pour payer :</strong><br/>
+      1. Ouvrez MTN MoMo sur votre téléphone<br/>
+      2. Envoyez <strong>5 000 FCFA</strong> au numéro : <strong>+242 06 XXX XXXX</strong><br/>
+      3. Référence : <strong>PRO-<span id="refCode"></span></strong><br/>
+      4. Cliquez "J'ai payé" et envoyez votre capture
+    </div>
+    <button class="btn btn-primary" style="width:100%" onclick="confirmPayment('Plan Pro')">✅ J'ai envoyé le paiement</button>
+  </div>
+</div>
+
+<!-- MODALS AUTRES PLANS -->
+<div class="modal" id="modal-pay-premium"><div class="modal-box"><button class="modal-close" onclick="closeModal('pay-premium')">×</button><div class="modal-title">Plan Premium — 15 000 FCFA</div><div class="modal-sub">Paiement MTN MoMo ou Airtel Money</div><div class="pay-step"><strong>Envoyez 15 000 FCFA</strong> au +242 06 XXX XXXX<br/>Référence : PREMIUM-<strong id="ref2"></strong><br/>Puis cliquez ci-dessous</div><button class="btn btn-primary" style="width:100%;background:var(--gold);color:#000" onclick="confirmPayment('Plan Premium')">✅ J'ai payé</button></div></div>
+
+<div class="modal" id="modal-pay-starter"><div class="modal-box"><button class="modal-close" onclick="closeModal('pay-starter')">×</button><div class="modal-title">Starter Entreprise — 10 000 FCFA</div><div class="modal-sub">Publiez votre première offre d'emploi</div><div class="pay-step"><strong>Envoyez 10 000 FCFA</strong> au +242 06 XXX XXXX<br/>Référence : STARTER-<strong id="ref3"></strong></div><button class="btn btn-primary" style="width:100%" onclick="confirmPayment('Pack Starter')">✅ J'ai payé</button></div></div>
+
+<div class="modal" id="modal-pay-business"><div class="modal-box"><button class="modal-close" onclick="closeModal('pay-business')">×</button><div class="modal-title">Pack Business — 35 000 FCFA/mois</div><div class="modal-sub">5 offres simultanées + accès base candidats</div><div class="pay-step"><strong>Envoyez 35 000 FCFA</strong> au +242 06 XXX XXXX<br/>Référence : BUSINESS-<strong id="ref4"></strong></div><button class="btn btn-primary" style="width:100%" onclick="confirmPayment('Pack Business')">✅ J'ai payé</button></div></div>
+
+<div class="modal" id="modal-pay-unlimited"><div class="modal-box"><button class="modal-close" onclick="closeModal('pay-unlimited')">×</button><div class="modal-title">Pack Illimité — 80 000 FCFA/mois</div><div class="modal-sub">Contactez-nous pour un devis personnalisé</div><div class="pay-step">📞 Appelez-nous : <strong>+242 06 XXX XXXX</strong><br/>📧 Email : <strong>recrutement@talentcongo.cg</strong><br/>💬 WhatsApp disponible</div><button class="btn btn-primary" style="width:100%;background:var(--gold);color:#000" onclick="closeModal('pay-unlimited');showToast('Notre équipe vous contacte sous 24h !')">Envoyer une demande</button></div></div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ===================== CONFIG =====================
+// ⚠️ SÉCURITÉ : ne jamais laisser une vraie clé API ici en production.
+// Ce code tourne dans le navigateur de l'utilisateur : toute clé mise ici
+// est visible par n'importe qui (vue source / devtools) et peut être volée
+// et utilisée à vos frais. Pour un vrai déploiement, créez un petit backend
+// (ex: route serverless) qui reçoit la requête du front, appelle Gemini avec
+// la clé stockée côté serveur, et renvoie la réponse. Ne mettez jamais la clé
+// dans un fichier .html servi publiquement.
+const GEMINI_API_KEY = "METS_TA_CLE_GEMINI_ICI"; // Remplace par ta clé dans Replit Secrets (ou mieux : backend)
+const OPENPAY_PUBLIC_KEY = "METS_TA_CLE_OPENPAY_ICI"; // Remplace par ta clé OpenPay
+
+// ===================== ÉTAT UTILISATEUR (en mémoire) =====================
+// Pas de backend = pas de persistance après rechargement de la page.
+// Pour persister entre sessions, il faudra un vrai compte côté serveur.
+const appState = {
+  loggedIn: false,
+  name: '',
+  accountType: 'candidat', // 'candidat' | 'entreprise'
+  plan: 'free',            // 'free' | 'pro' | 'premium'
+  applicationsThisMonth: 0,
+  appliedJobs: []
+};
+const FREE_APPLICATION_LIMIT = 3;
+
+function planLabel(plan) {
+  return plan === 'premium' ? '👑 Premium' : plan === 'pro' ? '⭐ Pro' : '🆓 Gratuit';
+}
+
+function updateNavUI() {
+  const btnLogin = document.getElementById('btnLogin');
+  const btnStart = document.getElementById('btnStart');
+  if (appState.loggedIn) {
+    btnLogin.textContent = `${planLabel(appState.plan)}`;
+    btnLogin.onclick = () => openAccountModal();
+    btnStart.textContent = 'Mon compte';
+    btnStart.onclick = () => openAccountModal();
+  } else {
+    btnLogin.textContent = 'Connexion';
+    btnLogin.onclick = () => openModal('auth');
+    btnStart.textContent = 'Commencer';
+    btnStart.onclick = () => openModal('auth');
+  }
+}
+
+function toggleMobileMenu() {
+  document.getElementById('navLinks').classList.toggle('mobile-open');
+}
+
+// ===================== JOBS DATA =====================
+const jobs = [
+  { title:"Développeur Web Full Stack", company:"OrangeCongo", city:"Brazzaville", salary:"350 000 FCFA", tags:["CDI","Tech","Urgent"], premium:false },
+  { title:"Responsable Marketing Digital", company:"Groupe Bolloré", city:"Brazzaville", salary:"450 000 FCFA", tags:["CDI","Marketing"], premium:true },
+  { title:"Comptable Senior", company:"SNPC", city:"Pointe-Noire", salary:"400 000 FCFA", tags:["CDI","Finance","Pétrole"], premium:false },
+  { title:"Chef de Projet IT", company:"Airtel Congo", city:"Brazzaville", salary:"500 000 FCFA", tags:["CDI","Tech","Senior"], premium:true },
+  { title:"Assistante de Direction", company:"MTN Congo", city:"Brazzaville", salary:"280 000 FCFA", tags:["CDI","Admin"], premium:false },
+  { title:"Ingénieur Réseau & Télécom", company:"Congo Telecom", city:"Brazzaville", salary:"420 000 FCFA", tags:["CDI","Tech","Urgent"], premium:true },
+];
+
+function renderJobs() {
+  const list = document.getElementById('jobsList');
+  const search = (document.getElementById('jobSearch').value || '').toLowerCase();
+  const cityFilter = document.getElementById('jobCityFilter').value;
+  const tagFilter = document.getElementById('jobTagFilter').value;
+
+  const filtered = jobs.filter(j => {
+    const matchesSearch = !search || j.title.toLowerCase().includes(search) || j.company.toLowerCase().includes(search);
+    const matchesCity = !cityFilter || j.city === cityFilter;
+    const matchesTag = !tagFilter || j.tags.includes(tagFilter);
+    return matchesSearch && matchesCity && matchesTag;
+  });
+
+  if (filtered.length === 0) {
+    list.innerHTML = `<div class="empty-state">😕 Aucune offre ne correspond à votre recherche.<br/>Essayez d'autres mots-clés ou réinitialisez les filtres.</div>`;
+  } else {
+    list.innerHTML = filtered.map((j) => {
+      const isLocked = j.premium && appState.plan === 'free';
+      const alreadyApplied = appState.appliedJobs.includes(j.title + '|' + j.company);
+      const clickAction = isLocked ? `openModal('pay-pro')` : `applyToJob('${j.title.replace(/'/g,"\\'")}','${j.company.replace(/'/g,"\\'")}')`;
+      return `
+    <div class="job-card ${isLocked ? 'job-premium' : ''}" onclick="${clickAction}">
+      <div class="job-info">
+        <h3>${j.title}</h3>
+        <div class="job-meta">
+          <span style="font-size:13px;color:var(--muted)">🏢 ${j.company} · 📍 ${j.city}</span>
+        </div>
+        <div class="job-meta" style="margin-top:8px">
+          ${j.tags.map(t=>`<span class="tag">${t}</span>`).join('')}
+          ${j.premium?'<span class="tag gold">👑 Offre Pro</span>':''}
+        </div>
+      </div>
+      <div>
+        <div class="job-salary">${j.salary}</div>
+        <button class="btn btn-primary" style="margin-top:12px;font-size:13px;padding:8px 16px">${isLocked ? '🔒 Débloquer' : alreadyApplied ? '✓ Déjà postulé' : 'Postuler'}</button>
+      </div>
+    </div>
+  `;
+    }).join('');
+  }
+
+  updateApplicationsCounter();
+}
+
+function updateApplicationsCounter() {
+  const el = document.getElementById('applicationsCounter');
+  if (appState.plan !== 'free') {
+    el.innerHTML = `✓ Candidatures illimitées (plan ${planLabel(appState.plan)})`;
+  } else {
+    el.innerHTML = `Candidatures ce mois-ci : <b>${appState.applicationsThisMonth}/${FREE_APPLICATION_LIMIT}</b> (plan gratuit) · <a href="#tarifs" style="color:var(--green)">Passer au Pro pour candidatures illimitées</a>`;
+  }
+}
+
+function applyToJob(title, company) {
+  if (!appState.loggedIn) {
+    showToast('⚠️ Connectez-vous pour postuler');
+    openModal('auth');
+    return;
+  }
+  const key = title + '|' + company;
+  if (appState.appliedJobs.includes(key)) {
+    showToast('Vous avez déjà postulé à cette offre ✓');
+    return;
+  }
+  if (appState.plan === 'free' && appState.applicationsThisMonth >= FREE_APPLICATION_LIMIT) {
+    showToast('⚠️ Limite de 3 candidatures/mois atteinte — passez au plan Pro');
+    openModal('pay-pro');
+    return;
+  }
+  appState.applicationsThisMonth++;
+  appState.appliedJobs.push(key);
+  showToast('Candidature envoyée ! ✅');
+  renderJobs();
+}
+
+// ===================== AUTH =====================
+function isValidEmail(email) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+}
+
+function handleLogin() {
+  const email = document.getElementById('loginEmail').value.trim();
+  const password = document.getElementById('loginPassword').value;
+  if (!isValidEmail(email)) { showToast('⚠️ Entrez un email valide'); return; }
+  if (!password || password.length < 4) { showToast('⚠️ Mot de passe trop court'); return; }
+  appState.loggedIn = true;
+  appState.name = email.split('@')[0];
+  closeModal('auth');
+  updateNavUI();
+  showToast(`Connexion réussie ! Bienvenue ${appState.name} 🎉`);
+}
+
+function handleRegister() {
+  const name = document.getElementById('regName').value.trim();
+  const email = document.getElementById('regEmail').value.trim();
+  const password = document.getElementById('regPassword').value;
+  const type = document.getElementById('regType').value;
+  if (!name) { showToast('⚠️ Entrez votre nom complet'); return; }
+  if (!isValidEmail(email)) { showToast('⚠️ Entrez un email valide'); return; }
+  if (!password || password.length < 6) { showToast('⚠️ Mot de passe : 6 caractères minimum'); return; }
+  appState.loggedIn = true;
+  appState.name = name;
+  appState.accountType = type;
+  closeModal('auth');
+  updateNavUI();
+  showToast(`Compte créé avec succès ! Bienvenue ${name} 🎉`);
+}
+
+function handleLogout() {
+  appState.loggedIn = false;
+  appState.name = '';
+  appState.plan = 'free';
+  appState.applicationsThisMonth = 0;
+  appState.appliedJobs = [];
+  closeModal('account');
+  updateNavUI();
+  renderJobs();
+  showToast('Vous êtes déconnecté');
+}
+
+function openAccountModal() {
+  document.getElementById('accountPlanLine').textContent = `${appState.name ? appState.name + ' · ' : ''}Plan ${planLabel(appState.plan)}`;
+  document.getElementById('accountAppCount').textContent = appState.applicationsThisMonth;
+  document.getElementById('accountAppLimit').textContent = appState.plan === 'free' ? FREE_APPLICATION_LIMIT : '∞';
+  const ul = document.getElementById('appliedList');
+  ul.innerHTML = appState.appliedJobs.length
+    ? appState.appliedJobs.map(j => `<li>✓ ${j.replace('|', ' — ')}</li>`).join('')
+    : `<li style="border:none;color:var(--muted)">Aucune candidature envoyée pour le moment</li>`;
+  openModal('account');
+}
+
+// ===================== MODAL =====================
+function openModal(id) {
+  document.getElementById(`modal-${id}`).classList.add('open');
+  const ref = Math.random().toString(36).substr(2,8).toUpperCase();
+  ['refCode','ref2','ref3','ref4'].forEach(r => { const el = document.getElementById(r); if(el) el.textContent = ref; });
+}
+function closeModal(id) {
+  document.getElementById(`modal-${id}`).classList.remove('open');
+}
+document.querySelectorAll('.modal').forEach(m => {
+  m.addEventListener('click', e => { if(e.target === m) m.classList.remove('open'); });
+});
+
+// ===================== PAYMENT =====================
+function selectPay(el, method) {
+  document.querySelectorAll('.pay-method').forEach(m => m.classList.remove('selected'));
+  el.classList.add('selected');
+  const instr = document.getElementById('pay-instructions');
+  if(instr) {
+    const num = method === 'mtn' ? '+242 06 XXX XXXX (MTN MoMo)' : '+242 05 XXX XXXX (Airtel Money)';
+    instr.innerHTML = `<strong>Étapes pour payer :</strong><br/>1. Ouvrez ${method==='mtn'?'MTN MoMo':'Airtel Money'} sur votre téléphone<br/>2. Envoyez <strong>5 000 FCFA</strong> au numéro : <strong>${num}</strong><br/>3. Référence : <strong>PRO-${document.getElementById('refCode').textContent}</strong><br/>4. Cliquez "J'ai payé"`;
+  }
+}
+function confirmPayment(plan) {
+  document.querySelectorAll('.modal').forEach(m => m.classList.remove('open'));
+  if (!appState.loggedIn) {
+    appState.loggedIn = true;
+    appState.name = appState.name || 'Vous';
+  }
+  if (plan === 'Plan Pro') appState.plan = 'pro';
+  if (plan === 'Plan Premium') appState.plan = 'premium';
+  updateNavUI();
+  renderJobs();
+  if (document.getElementById('cvPreview').style.display === 'block') drawCV();
+  showToast(`Paiement ${plan} reçu ! Votre compte est activé 🎉`);
+}
+
+// ===================== AUTH TABS =====================
+function switchTab(tab, btn) {
+  document.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'));
+  (btn || event.target).classList.add('active');
+  document.getElementById('login-form').style.display = tab==='login'?'block':'none';
+  document.getElementById('register-form').style.display = tab==='register'?'block':'none';
+}
+
+// ===================== TOAST =====================
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3500);
+}
+
+// ===================== SCROLL =====================
+function scrollTo(id) {
+  document.querySelector(id).scrollIntoView({behavior:'smooth'});
+}
+
+// ===================== CONGOBRAIN (nom public, propulsé par l'API Gemini) =====================
+// Repli local : structure le CV sans appel API, utilisé si aucune clé Gemini
+// n'est configurée, ou si l'appel à Gemini échoue.
+function localCvEnhance(post, exp, edu, skills) {
+  const toBullets = (text, fallback) => {
+    if (!text) return fallback;
+    return text.split(/\n|\.\s+/).map(l => l.trim()).filter(Boolean)
+      .map(l => '• ' + l.replace(/^[-•]\s*/, '')).join('\n');
+  };
+  return {
+    experience: toBullets(exp, `• Poste visé : ${post}. Ajoutez vos expériences pour enrichir cette section.`),
+    education: toBullets(edu, '• Ajoutez votre formation ou vos diplômes ici.'),
+    skills: skills ? skills.split(',').map(s => s.trim()).filter(Boolean).join(', ') : '',
+    tips: `Pour le poste de ${post}, ajoutez des résultats chiffrés (ex: "+20% de ventes", "50 clients gérés") pour vous démarquer.`
+  };
+}
+
+function applyEnhancement(result) {
+  if (result.experience) document.getElementById('cvExp').value = result.experience;
+  if (result.education) document.getElementById('cvEdu').value = result.education;
+  if (result.skills) document.getElementById('cvSkills').value = result.skills;
+}
+
+async function generateWithAI() {
+  const name = document.getElementById('cvName').value;
+  const post = document.getElementById('cvPost').value;
+  const exp = document.getElementById('cvExp').value;
+  const edu = document.getElementById('cvEdu').value;
+  const skills = document.getElementById('cvSkills').value;
+
+  if(!name || !post) { showToast('⚠️ Remplissez au moins votre nom et poste souhaité'); return; }
+
+  document.getElementById('aiLoading').classList.add('show');
+  document.getElementById('cvPreview').style.display = 'none';
+
+  // Pas de clé configurée : on utilise le repli local (pas d'appel réseau).
+  if(GEMINI_API_KEY === "METS_TA_CLE_GEMINI_ICI") {
+    setTimeout(() => {
+      const local = localCvEnhance(post, exp, edu, skills);
+      applyEnhancement(local);
+      showToast('✨ Congobrain a structuré votre CV !');
+      setTimeout(()=>showToast('💡 ' + local.tips), 3000);
+      document.getElementById('aiLoading').classList.remove('show');
+      drawCV();
+    }, 700);
+    return;
+  }
+
+  try {
+    const prompt = `Tu es un expert RH en Afrique francophone. Améliore et rédige professionnellement ce CV pour le Congo-Brazzaville.
+    
+Nom: ${name}
+Poste visé: ${post}
+Expériences: ${exp || 'Pas encore renseigné'}
+Formation: ${edu || 'Pas encore renseigné'}
+Compétences: ${skills || 'Pas encore renseigné'}
+
+Réponds UNIQUEMENT en JSON avec ce format exact:
+{"resume":"résumé professionnel accrocheur 2-3 phrases","experience":"expérience reformulée professionnellement","education":"formation reformulée","skills":"compétences listées séparées par virgule","tips":"1 conseil personnalisé pour ce candidat"}`;
+
+    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent?key=${GEMINI_API_KEY}`, {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({contents:[{parts:[{text:prompt}]}]})
+    });
+    const data = await res.json();
+    const text = data.candidates[0].content.parts[0].text;
+    const clean = text.replace(/```json|```/g,'').trim();
+    const parsed = JSON.parse(clean);
+
+    applyEnhancement(parsed);
+    showToast('✨ Congobrain a amélioré votre CV !');
+    if(parsed.tips) setTimeout(()=>showToast('💡 ' + parsed.tips), 3000);
+
+  } catch(e) {
+    // L'appel Gemini a échoué (clé invalide, quota, réseau...) : on bascule
+    // sur le repli local plutôt que de laisser l'utilisateur sans résultat.
+    const local = localCvEnhance(post, exp, edu, skills);
+    applyEnhancement(local);
+    showToast('✨ Congobrain a structuré votre CV !');
+  }
+
+  document.getElementById('aiLoading').classList.remove('show');
+  drawCV();
+}
+
+// ===================== CANVAS CV =====================
+function drawCV() {
+  const canvas = document.getElementById('cvCanvas');
+  const ctx = canvas.getContext('2d');
+  const style = document.getElementById('cvStyle').value;
+  const name = document.getElementById('cvName').value || 'Votre Nom';
+  const post = document.getElementById('cvPost').value || 'Poste souhaité';
+  const email = document.getElementById('cvEmail').value || 'email@exemple.com';
+  const phone = document.getElementById('cvPhone').value || '+242 06 XXX XXXX';
+  const city = document.getElementById('cvCity').value || 'Brazzaville, Congo';
+  const exp = document.getElementById('cvExp').value || 'Vos expériences apparaîtront ici...';
+  const edu = document.getElementById('cvEdu').value || 'Votre formation apparaîtra ici...';
+  const skills = document.getElementById('cvSkills').value || 'JavaScript, React, Python...';
+
+  // Palette selon style
+  const palettes = {
+    moderne: { bg:'#0D0D0D', sidebar:'#141414', accent:'#00C48C', text:'#F0F0F0', muted:'#888', white:'#F0F0F0' },
+    classique: { bg:'#FFFFFF', sidebar:'#F5F5F5', accent:'#1A1A1A', text:'#1A1A1A', muted:'#555', white:'#FFFFFF' },
+    pro: { bg:'#FFFFFF', sidebar:'#1B3A5C', accent:'#2E6DB4', text:'#1A1A1A', muted:'#555', white:'#FFFFFF' },
+  };
+  const p = palettes[style] || palettes.moderne;
+
+  const W = 794, H = 1123;
+  const sideW = 260;
+
+  // Fond principal
+  ctx.fillStyle = p.bg;
+  ctx.fillRect(0,0,W,H);
+
+  // Sidebar
+  ctx.fillStyle = p.sidebar;
+  ctx.fillRect(0,0,sideW,H);
+
+  // Header accent
+  ctx.fillStyle = p.accent;
+  ctx.fillRect(0,0,sideW,180);
+
+  // Nom sur sidebar
+  ctx.fillStyle = style==='moderne' ? '#F0F0F0' : '#FFFFFF';
+  ctx.font = 'bold 22px Arial';
+  ctx.fillText(name.split(' ')[0] || '', 20, 60);
+  ctx.font = 'bold 22px Arial';
+  ctx.fillText(name.split(' ').slice(1).join(' ') || '', 20, 88);
+
+  ctx.fillStyle = style==='moderne' ? 'rgba(255,255,255,0.7)' : 'rgba(255,255,255,0.85)';
+  ctx.font = '13px Arial';
+  ctx.fillText(post, 20, 115);
+
+  // Ligne déco
+  ctx.fillStyle = 'rgba(255,255,255,0.3)';
+  ctx.fillRect(20, 130, 220, 1);
+
+  // Contact sidebar
+  ctx.fillStyle = style==='moderne' ? '#F0F0F0' : '#FFFFFF';
+  ctx.font = '11px Arial';
+  ctx.fillText('📧 ' + email, 20, 155);
+  ctx.fillText('📞 ' + phone, 20, 175);
+  ctx.fillText('📍 ' + city, 20, 195);
+
+  // Section Compétences sidebar
+  ctx.fillStyle = p.accent;
+  ctx.font = 'bold 13px Arial';
+  ctx.fillText('COMPÉTENCES', 20, 240);
+  ctx.fillStyle = p.accent;
+  ctx.fillRect(20, 248, 40, 2);
+
+  ctx.fillStyle = style==='moderne' ? '#CCCCCC' : '#333333';
+  ctx.font = '12px Arial';
+  const skillList = skills.split(',').map(s=>s.trim()).slice(0,10);
+  skillList.forEach((sk, i) => {
+    ctx.fillStyle = p.accent;
+    ctx.fillRect(20, 268 + i*30, 6, 6);
+    ctx.fillStyle = style==='moderne' ? '#CCCCCC' : '#333333';
+    ctx.fillText(sk, 34, 276 + i*30);
+  });
+
+  // CONTENU PRINCIPAL
+  const mainX = sideW + 30;
+  const mainW = W - sideW - 60;
+
+  // Expérience
+  ctx.fillStyle = p.accent;
+  ctx.font = 'bold 15px Arial';
+  ctx.fillText('EXPÉRIENCES PROFESSIONNELLES', mainX, 60);
+  ctx.fillStyle = p.accent;
+  ctx.fillRect(mainX, 68, 80, 2);
+
+  ctx.fillStyle = p.text;
+  ctx.font = '12px Arial';
+  const expLines = wrapText(ctx, exp, mainW, 12);
+  expLines.slice(0, 12).forEach((line, i) => {
+    ctx.fillText(line, mainX, 90 + i * 18);
+  });
+
+  // Formation
+  const formY = 90 + Math.min(expLines.length, 12) * 18 + 30;
+  ctx.fillStyle = p.accent;
+  ctx.font = 'bold 15px Arial';
+  ctx.fillText('FORMATION', mainX, formY);
+  ctx.fillStyle = p.accent;
+  ctx.fillRect(mainX, formY + 8, 50, 2);
+
+  ctx.fillStyle = p.text;
+  ctx.font = '12px Arial';
+  const eduLines = wrapText(ctx, edu, mainW, 12);
+  eduLines.slice(0, 8).forEach((line, i) => {
+    ctx.fillText(line, mainX, formY + 28 + i * 18);
+  });
+
+  // Filigrane si gratuit
+  const isPremium = appState.plan !== 'free';
+  if(!isPremium) {
+    ctx.save();
+    ctx.globalAlpha = 0.08;
+    ctx.fillStyle = '#00C48C';
+    ctx.font = 'bold 60px Arial';
+    ctx.translate(W/2, H/2);
+    ctx.rotate(-Math.PI/6);
+    ctx.fillText('TALENTCONGO', -180, 0);
+    ctx.restore();
+  }
+
+  document.getElementById('cvPreview').style.display = 'block';
+  document.getElementById('cvCanvas').scrollIntoView({behavior:'smooth', block:'center'});
+}
+
+function wrapText(ctx, text, maxWidth, fontSize) {
+  const words = text.split(' ');
+  const lines = [];
+  let current = '';
+  ctx.font = `${fontSize}px Arial`;
+  for(const word of words) {
+    const test = current ? current + ' ' + word : word;
+    if(ctx.measureText(test).width > maxWidth) {
+      if(current) lines.push(current);
+      current = word;
+    } else {
+      current = test;
+    }
+  }
+  if(current) lines.push(current);
+  return lines;
+}
+
+// ===================== PDF DOWNLOAD =====================
+async function downloadPDF() {
+  const canvas = document.getElementById('cvCanvas');
+  if(canvas.style.display === 'none' || !document.getElementById('cvPreview').style.display || document.getElementById('cvPreview').style.display === 'none') {
+    drawCV();
+    setTimeout(downloadPDF, 500);
+    return;
+  }
+  const { jsPDF } = window.jspdf;
+  const pdf = new jsPDF('p', 'mm', 'a4');
+  const imgData = canvas.toDataURL('image/png');
+  pdf.addImage(imgData, 'PNG', 0, 0, 210, 297);
+  const name = document.getElementById('cvName').value || 'MonCV';
+  pdf.save(`CV_${name.replace(/ /g,'_')}_TalentCongo.pdf`);
+  showToast('📄 CV téléchargé avec succès !');
+}
+
+// ===================== INIT =====================
+renderJobs();
+updateNavUI();
+</script>
+</body>
+</html>
